@@ -8,11 +8,11 @@ An end-to-end hands-on demonstration and production-ready Single Page Applicatio
 
 | File | Description |
 |---|---|
-| [`index.html`](file:///m:/lks/task/demonstrates-material/amplify/index.html) | Semantic HTML5 SPA layout featuring Summit Hero, Sessions Catalog, Speaker Lineup, Ticket Tiers, Digital Lanyard Badge modal, and Edge Telemetry HUD. |
-| [`style.css`](file:///m:/lks/task/demonstrates-material/amplify/style.css) | Modern dark obsidian theme with glassmorphic cards, AWS orange highlights, responsive grid layouts, and `@media print` rules for printing physical attendee badges. |
-| [`app.js`](file:///m:/lks/task/demonstrates-material/amplify/app.js) | Zero-dependency client-side SPA hash router (`#/explore`, `#/speakers`, `#/tickets`, `#/my-pass`), category & search filtering, `localStorage` ticket persistence, and CloudFront edge latency ping. |
-| [`amplify.yml`](file:///m:/lks/task/demonstrates-material/amplify/amplify.yml) | Official AWS Amplify Hosting build specification configuring static asset packaging and deployment artifacts. |
-| [`redirect-rules.json`](file:///m:/lks/task/demonstrates-material/amplify/redirect-rules.json) | Regex SPA 200 rewrite rule definition required for deep client-side routing on CloudFront edge distributions. |
+| [`index.html`](index.html) | Semantic HTML5 SPA layout featuring Summit Hero, Sessions Catalog, Speaker Lineup, Ticket Tiers, Digital Lanyard Badge modal, and Edge Telemetry HUD. |
+| [`style.css`](style.css) | Modern dark obsidian theme with glassmorphic cards, AWS orange highlights, responsive grid layouts, and `@media print` rules for printing physical attendee badges. |
+| [`app.js`](app.js) | Zero-dependency client-side SPA hash router (`#/explore`, `#/speakers`, `#/tickets`, `#/my-pass`), category & search filtering, `localStorage` ticket persistence, and CloudFront edge latency ping. |
+| [`amplify.yml`](amplify.yml) | Official AWS Amplify Hosting build specification configuring static asset packaging and deployment artifacts. |
+| [`redirect-rules.json`](redirect-rules.json) | Regex SPA 200 rewrite rule definition required for deep client-side routing on CloudFront edge distributions. |
 
 ---
 
