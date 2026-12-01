@@ -106,6 +106,86 @@ aws s3 cp index.html s3://pustaka-archive-demo-2026/index.html \
 
 ---
 
+## 🔓 Public Access Configuration (No Block All Public Access + Bucket Policy)
+
+When you need an S3 bucket where **all uploaded files are publicly accessible** (e.g., public assets, certificates, downloads, or direct S3 URLs without Static Website Hosting), configure **both** Block Public Access and a Bucket Policy:
+
+### 1. Turn Off "Block All Public Access"
+In **Bucket -> Permissions -> Block public access (bucket settings) -> Edit**, uncheck **all 4 checkboxes** and confirm:
+- `BlockPublicAcls=false` — Allows public ACLs on new objects.
+- `IgnorePublicAcls=false` — Honors existing public ACLs.
+- `BlockPublicPolicy=false` — Allows attaching a public bucket policy.
+- `RestrictPublicBuckets=false` — Allows public/cross-account access via bucket policy.
+
+**AWS CLI equivalent:**
+```bash
+aws s3api put-public-access-block \
+  --bucket <your-bucket-name> \
+  --public-access-block-configuration "BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false"
+```
+
+### 2. Bucket Policy Templates
+
+#### Option A — Public Read All Files (`s3:GetObject`)
+Allows anyone to open/download any object directly via its Object URL (`https://<bucket>.s3.<region>.amazonaws.com/<key>`), without exposing the directory listing:
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadAllObjects",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::<your-bucket-name>/*"
+    }
+  ]
+}
+```
+
+#### Option B — Public Read All Files + List Bucket (`s3:GetObject` & `s3:ListBucket`)
+Allows anyone to both **list all files** in the bucket and **download any object**:
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicListBucket",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::<your-bucket-name>"
+    },
+    {
+      "Sid": "PublicReadAllObjects",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::<your-bucket-name>/*"
+    }
+  ]
+}
+```
+
+#### Option C — Public Read for a Specific Folder Only (`public/*`)
+Keeps the rest of the bucket private while exposing only objects inside `public/`:
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadSpecificPrefix",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::<your-bucket-name>/public/*"
+    }
+  ]
+}
+```
+
+---
+
 ## 💻 Local Preview
 
 Simply double-click [`index.html`](index.html) in your file explorer or open it in any modern browser (Chrome, Edge, Firefox, Safari). Zero dependencies required.
