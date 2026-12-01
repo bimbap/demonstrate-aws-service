@@ -21,7 +21,8 @@ demonstrate-aws-service/
 ├── api-gateway      <- Architecture, OpenAPI 3.0 Mock Integrations & Preflight CORS
 ├── amplify          <- Global Web Hosting, Managed SSL, SPA Rewrites & CI/CD Pipeline
 ├── beanstalk        <- Managed PaaS, Zero-Dep Node.js Zip App & Deployment Policies
-├── secrets-manager  <- Secret Lifecycle, Staging Labels, Rotation & CLI Hands-On
+├── secrets-manager  <- Secret Lifecycle, Connection Types (RDS/Redshift/DocDB) & Rotation
+├── parameter-store  <- Hierarchical Config, SecureString (KMS) & Env Loading via CLI
 └── sqs              <- Standard vs FIFO Queues, Long Polling, Visibility Timeout & DLQ
 ```
 
@@ -39,7 +40,8 @@ demonstrate-aws-service/
 | [`api-gateway`](https://github.com/bimbap/demonstrate-aws-service/tree/api-gateway) | **Amazon API Gateway** | **Mock APIs & CORS** | HTTP API vs REST API, OpenAPI 3.0 Mock Integrations (zero backend), Preflight CORS handling, Stage deployments. | OpenAPI 3.0, VTL Context, REST |
 | [`amplify`](https://github.com/bimbap/demonstrate-aws-service/tree/amplify) | **AWS Amplify** | **Amplify Hosting & SPA** | Global CloudFront CDN edge delivery, Auto SSL (ACM), Atomic Git CI/CD, SPA 200 Rewrite Rules, Environment variables. | HTML5, CSS3, Vanilla JS, amplify.yml |
 | [`beanstalk`](https://github.com/bimbap/demonstrate-aws-service/tree/beanstalk) | **AWS Elastic Beanstalk** | **Simple Node.js In-Memory CRUD** | Managed EC2/ALB/ASG provisioning, Zip deployment, Zero-dependency Node.js CRUD in RAM, Rolling & Blue-Green deploys. | Node.js 20/22 (Zero Deps), Procfile |
-| [`secrets-manager`](https://github.com/bimbap/demonstrate-aws-service/tree/secrets-manager) | **AWS Secrets Manager** | **Secrets Lifecycle & CLI Guide** | Encrypted credential storage (KMS), Secrets Manager vs Parameter Store, Staging Labels (`AWSCURRENT`/`AWSPREVIOUS`), Rotation. | AWS CLI, JSON, IAM |
+| [`secrets-manager`](https://github.com/bimbap/demonstrate-aws-service/tree/secrets-manager) | **AWS Secrets Manager** | **Secrets Lifecycle & Connection Types** | Encrypted credentials (KMS), Secret Types (RDS, Redshift, DocumentDB, Other), Staging Labels (`AWSCURRENT`/`AWSPREVIOUS`), Rotation. | AWS CLI, JSON, IAM |
+| [`parameter-store`](https://github.com/bimbap/demonstrate-aws-service/tree/parameter-store) | **AWS SSM Parameter Store** | **Hierarchical Config & SecureString** | `String` / `StringList` / `SecureString` (KMS), Path hierarchy (`/app/prod/*`), `GetParametersByPath`, Standard vs Advanced tier. | AWS CLI, JSON, KMS |
 | [`sqs`](https://github.com/bimbap/demonstrate-aws-service/tree/sqs) | **Amazon SQS** | **Async Queues & DLQ Guide** | Decoupled messaging, Standard vs FIFO Queues, Visibility Timeout, Long Polling, Dead-Letter Queues (DLQ) & Redrive. | AWS CLI, JSON |
 
 ---
