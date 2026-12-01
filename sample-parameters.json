@@ -1,0 +1,26 @@
+[
+  {
+    "Name": "/lks/prod/APP_ENV",
+    "Type": "String",
+    "Value": "production",
+    "Description": "Application runtime environment"
+  },
+  {
+    "Name": "/lks/prod/ALLOWED_ORIGINS",
+    "Type": "StringList",
+    "Value": "https://app.lks.example.com,https://admin.lks.example.com",
+    "Description": "Comma-separated allowed CORS origins"
+  },
+  {
+    "Name": "/lks/prod/DB_HOST",
+    "Type": "String",
+    "Value": "lks-prod-db.cluster-xxxx.us-east-1.rds.amazonaws.com",
+    "Description": "Database endpoint hostname"
+  },
+  {
+    "Name": "/lks/prod/DB_PASSWORD",
+    "Type": "SecureString",
+    "Value": "SuperSecretLabPass2026!",
+    "Description": "KMS-encrypted database password"
+  }
+]
