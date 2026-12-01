@@ -8,8 +8,8 @@ A modern, interactive background task processing engine web application designed
 
 | File | Description |
 |---|---|
-| [`index.html`](file:///m:/lks/task/demonstrates-material/ec2/index.html) | Standalone single-page web application (HTML, CSS, JS) with live server vitals HUD, worker thread queue, and job execution simulator. |
-| [`user-data.sh`](file:///m:/lks/task/demonstrates-material/ec2/user-data.sh) | EC2 UserData bootstrap script for **Ubuntu 22.04 / 24.04 LTS** focused purely on **Server & Nginx Preparation** (updates apt, installs Nginx, Git, Curl, JQ, and configures web root permissions). |
+| [`index.html`](index.html) | Standalone single-page web application (HTML, CSS, JS) with live server vitals HUD, worker thread queue, and job execution simulator. |
+| [`user-data.sh`](user-data.sh) | EC2 UserData bootstrap script for **Ubuntu 22.04 / 24.04 LTS** focused purely on **Server & Nginx Preparation** (updates apt, installs Nginx, Git, Curl, JQ, and configures web root permissions). |
 
 ---
 
@@ -33,7 +33,7 @@ The UserData script is dedicated strictly to **server environment preparation**:
 - **Security Group Inbound Rules**:
   - `HTTP` (Port 80): `0.0.0.0/0`
   - `SSH` (Port 22): `My IP` or `0.0.0.0/0`
-- **User data**: Paste [`user-data.sh`](file:///m:/lks/task/demonstrates-material/ec2/user-data.sh) into **Advanced Details** -> **User data**.
+- **User data**: Paste [`user-data.sh`](user-data.sh) into **Advanced Details** -> **User data**.
 
 ---
 
