@@ -8,9 +8,9 @@ A practical, hands-on tutorial and reference architecture for **Amazon CloudWatc
 
 | File | Description |
 |---|---|
-| [`queries/logs-insights.sql`](file:///m:/lks/task/demonstrates-material/cloudwatch/queries/logs-insights.sql) | Five production & competition queries for CloudWatch Logs Insights (P95 latency, error filtering, cold start percentage). |
-| [`dashboards/lambda-monitoring-dashboard.json`](file:///m:/lks/task/demonstrates-material/cloudwatch/dashboards/lambda-monitoring-dashboard.json) | CloudWatch Dashboard JSON definition featuring time-series metrics and live error table widget. |
-| [`alarms/alarm-definitions.json`](file:///m:/lks/task/demonstrates-material/cloudwatch/alarms/alarm-definitions.json) | JSON specifications for CloudWatch Alarms (Error Rate & Latency Spike). |
+| [`queries/logs-insights.sql`](queries/logs-insights.sql) | Five production & competition queries for CloudWatch Logs Insights (P95 latency, error filtering, cold start percentage). |
+| [`dashboards/lambda-monitoring-dashboard.json`](dashboards/lambda-monitoring-dashboard.json) | CloudWatch Dashboard JSON definition featuring time-series metrics and live error table widget. |
+| [`alarms/alarm-definitions.json`](alarms/alarm-definitions.json) | JSON specifications for CloudWatch Alarms (Error Rate & Latency Spike). |
 
 ---
 
@@ -106,7 +106,7 @@ CloudWatch Logs Insights is an interactive search and query engine for real-time
 2. In the left navigation panel, expand **Logs** and click **Logs Insights** (or navigate to `https://console.aws.amazon.com/cloudwatch/home#logsV2:logs-insights`).
 3. In the **Select log group(s)** dropdown search bar, check your target log group (e.g., `/aws/lambda/wa-backend` or `/aws/lambda/lks-demo-logger`). You can select up to 50 log groups simultaneously for cross-service tracing.
 4. Set the **Time range** in the top right corner (e.g., `1h`, `12h`, `3d`, or custom timestamps).
-5. In the central query code editor, copy and paste any query from [`queries/logs-insights.sql`](file:///m:/lks/task/demonstrates-material/cloudwatch/queries/logs-insights.sql).
+5. In the central query code editor, copy and paste any query from [`queries/logs-insights.sql`](queries/logs-insights.sql).
 6. Click the orange **Run query** button (or press `Ctrl + Enter` / `Cmd + Enter`).
 7. Inspect the generated output:
    - **Bar Chart (Histogram)**: Shows the distribution of matching events across the selected time period.
