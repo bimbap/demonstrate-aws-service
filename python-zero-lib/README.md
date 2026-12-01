@@ -8,10 +8,10 @@ A high-performance, lightweight AWS Lambda implementation in **Python 3.12 / 3.1
 
 | File | Description |
 |---|---|
-| [`lambda_function.py`](file:///m:/lks/task/demonstrates-material/lambda/python-zero-lib/lambda_function.py) | Standalone Lambda handler using standard library `urllib.request`, JSON logging, EMF metrics, and cold start tracking. |
-| [`test-local.py`](file:///m:/lks/task/demonstrates-material/lambda/python-zero-lib/test-local.py) | Local Python test runner validating cold start, warm start, and error handling offline. |
-| [`events/event-valid.json`](file:///m:/lks/task/demonstrates-material/lambda/python-zero-lib/events/event-valid.json) | Test event payload for successful execution with array calculation and HTTP probe. |
-| [`events/event-error.json`](file:///m:/lks/task/demonstrates-material/lambda/python-zero-lib/events/event-error.json) | Test event payload simulating a structured 400 application exception. |
+| [`lambda_function.py`](lambda_function.py) | Standalone Lambda handler using standard library `urllib.request`, JSON logging, EMF metrics, and cold start tracking. |
+| [`test-local.py`](test-local.py) | Local Python test runner validating cold start, warm start, and error handling offline. |
+| [`events/event-valid.json`](events/event-valid.json) | Test event payload for successful execution with array calculation and HTTP probe. |
+| [`events/event-error.json`](events/event-error.json) | Test event payload simulating a structured 400 application exception. |
 
 ---
 
