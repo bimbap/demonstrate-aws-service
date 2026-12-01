@@ -8,7 +8,7 @@ An interactive, responsive digital book archive application designed to demonstr
 
 | File | Description |
 |---|---|
-| [`index.html`](file:///m:/lks/task/demonstrates-material/s3/index.html) | Standalone single-page application (HTML5, Vanilla CSS, JS) featuring an editorial book catalog, search and category filtering, add/delete book object forms, and a dynamic digital loan receipt popup. |
+| [`index.html`](index.html) | Standalone single-page application (HTML5, Vanilla CSS, JS) featuring an editorial book catalog, search and category filtering, add/delete book object forms, and a dynamic digital loan receipt popup. |
 
 ---
 
@@ -62,7 +62,7 @@ An interactive, responsive digital book archive application designed to demonstr
    - Click **Save changes**.
 
 4. **Upload `index.html`**:
-   - Go to the **Objects** tab -> Click **Upload** -> Select [`index.html`](file:///m:/lks/task/demonstrates-material/s3/index.html) -> Click **Upload**.
+   - Go to the **Objects** tab -> Click **Upload** -> Select [`index.html`](index.html) -> Click **Upload**.
 
 5. **Access the Web App**:
    - Return to the **Properties** tab -> **Static website hosting**.
@@ -108,4 +108,4 @@ aws s3 cp index.html s3://pustaka-archive-demo-2026/index.html \
 
 ## 💻 Local Preview
 
-Simply double-click [`index.html`](file:///m:/lks/task/demonstrates-material/s3/index.html) in your file explorer or open it in any modern browser (Chrome, Edge, Firefox, Safari). Zero dependencies required.
+Simply double-click [`index.html`](index.html) in your file explorer or open it in any modern browser (Chrome, Edge, Firefox, Safari). Zero dependencies required.
