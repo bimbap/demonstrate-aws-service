@@ -3,66 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AWS Elastic Beanstalk — Node.js Demo</title>
+    <title>Elastic Beanstalk — In-Memory CRUD</title>
     <style>
-        :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #f97316; --ok: #22c55e; --border: #334155; }
+        :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #f97316; --danger: #ef4444; --ok: #22c55e; --border: #334155; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-        .card { width: 100%; max-width: 640px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
-        .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-        h1 { font-size: 1.35rem; font-weight: 700; }
-        .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: rgba(34,197,94,0.14); color: var(--ok); border: 1px solid rgba(34,197,94,0.35); }
-        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
-        p.sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; line-height: 1.5; }
-        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
-        .item { background: rgba(15,23,42,0.65); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-        .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
-        .val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; word-break: break-all; }
-        .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        button, a.btn { cursor: pointer; font-size: 0.88rem; font-weight: 600; padding: 9px 15px; border-radius: 8px; border: 1px solid var(--border); background: var(--accent); color: #fff; text-decoration: none; }
-        a.btn.secondary { background: transparent; color: var(--text); }
-        @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 32px 16px; }
+        .wrap { max-width: 680px; margin: 0 auto; }
+        header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+        h1 { font-size: 1.4rem; }
+        .tag { font-size: 0.78rem; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+        form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+        input { background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+        button { cursor: pointer; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 0.85rem; color: #fff; background: var(--accent); }
+        button.secondary { background: #334155; }
+        button.danger { background: var(--danger); }
+        ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+        .info { flex: 1; min-width: 0; }
+        .title { font-weight: 600; font-size: 0.95rem; }
+        .done .title { text-decoration: line-through; color: var(--muted); }
+        .note { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+        .btns { display: flex; gap: 6px; flex-shrink: 0; }
+        .btns button { padding: 6px 10px; font-size: 0.78rem; }
+        .empty { text-align: center; color: var(--muted); padding: 20px 0; font-size: 0.9rem; }
+        @media (max-width: 600px) { form { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <main class="card">
-        <div class="top">
-            <h1>Elastic Beanstalk PaaS Demo</h1>
-            <span class="badge"><span class="dot"></span><span id="health">Checking...</span></span>
-        </div>
-        <p class="sub">Zero-dependency Node.js web app deployed via Zip upload. Update <code>APP_VERSION</code> or <code>ENV_NAME</code> in Elastic Beanstalk Environment Properties to verify live config updates and deployment policies.</p>
-        <div class="grid">
-            <div class="item"><div class="label">App Version</div><div class="val" id="version">-</div></div>
-            <div class="item"><div class="label">Environment</div><div class="val" id="env">-</div></div>
-            <div class="item"><div class="label">Instance Hostname</div><div class="val" id="hostname">-</div></div>
-            <div class="item"><div class="label">Node.js Runtime</div><div class="val" id="node">-</div></div>
-            <div class="item"><div class="label">Port</div><div class="val" id="port">-</div></div>
-            <div class="item"><div class="label">Uptime</div><div class="val" id="uptime">-</div></div>
-        </div>
-        <div class="actions">
-            <button id="refreshBtn" type="button">Refresh Status</button>
-            <a class="btn secondary" href="/health" target="_blank">GET /health</a>
-            <a class="btn secondary" href="/api/info" target="_blank">GET /api/info</a>
-        </div>
-    </main>
+    <div class="wrap">
+        <header>
+            <h1>Beanstalk Notes (In-Memory CRUD)</h1>
+            <span class="tag">RAM Only &bull; No Database</span>
+        </header>
+
+        <section class="card">
+            <form id="addForm">
+                <input id="titleInput" type="text" placeholder="Task title..." required>
+                <input id="noteInput" type="text" placeholder="Short note (optional)">
+                <button type="submit">+ Add</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <strong id="countLabel">Items (0)</strong>
+                <button id="resetBtn" class="secondary" type="button" style="padding:6px 10px; font-size:0.78rem;">Reset Demo Data</button>
+            </div>
+            <ul id="list"></ul>
+        </section>
+    </div>
+
     <script>
-        async function loadInfo() {
-            try {
-                const res = await fetch('/api/info');
-                const data = await res.json();
-                document.getElementById('health').textContent = 'Healthy';
-                document.getElementById('version').textContent = data.version;
-                document.getElementById('env').textContent = data.environment;
-                document.getElementById('hostname').textContent = data.hostname;
-                document.getElementById('node').textContent = data.nodeVersion;
-                document.getElementById('port').textContent = data.port;
-                document.getElementById('uptime').textContent = data.uptimeSeconds + 's';
-            } catch (err) {
-                document.getElementById('health').textContent = 'Error';
-            }
+        const listEl = document.getElementById('list');
+        const countEl = document.getElementById('countLabel');
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
         }
-        document.getElementById('refreshBtn').addEventListener('click', loadInfo);
-        loadInfo();
+
+        async function loadItems() {
+            const res = await fetch('/api/items');
+            const data = await res.json();
+            countEl.textContent = 'Items (' + data.length + ')';
+            if (!data.length) {
+                listEl.innerHTML = '<li class="empty">No items yet. Add one above!</li>';
+                return;
+            }
+            listEl.innerHTML = data.map((item) => `
+                <li class="${item.done ? 'done' : ''}">
+                    <div class="info">
+                        <div class="title">${escapeHtml(item.title)}</div>
+                        ${item.note ? `<div class="note">${escapeHtml(item.note)}</div>` : ''}
+                    </div>
+                    <div class="btns">
+                        <button class="secondary" onclick="toggleItem(${item.id}, ${!item.done})">${item.done ? 'Undo' : 'Done'}</button>
+                        <button class="secondary" onclick="editItem(${item.id}, '${escapeHtml(item.title).replace(/'/g, "\\'")}', '${escapeHtml(item.note || '').replace(/'/g, "\\'")}')">Edit</button>
+                        <button class="danger" onclick="deleteItem(${item.id})">Delete</button>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        document.getElementById('addForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('titleInput').value.trim();
+            const note = document.getElementById('noteInput').value.trim();
+            if (!title) return;
+            await fetch('/api/items', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, note })
+            });
+            document.getElementById('titleInput').value = '';
+            document.getElementById('noteInput').value = '';
+            loadItems();
+        });
+
+        async function toggleItem(id, done) {
+            await fetch('/api/items/' + id, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ done })
+            });
+            loadItems();
+        }
+
+        async function editItem(id, oldTitle, oldNote) {
+            const title = prompt('Edit title:', oldTitle);
+            if (title === null || !title.trim()) return;
+            const note = prompt('Edit note:', oldNote);
+            await fetch('/api/items/' + id, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title: title.trim(), note: note ?? oldNote })
+            });
+            loadItems();
+        }
+
+        async function deleteItem(id) {
+            await fetch('/api/items/' + id, { method: 'DELETE' });
+            loadItems();
+        }
+
+        document.getElementById('resetBtn').addEventListener('click', async () => {
+            await fetch('/api/reset', { method: 'POST' });
+            loadItems();
+        });
+
+        loadItems();
     </script>
 </body>
 </html>

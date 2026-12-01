@@ -1,6 +1,6 @@
-# AWS Elastic Beanstalk — Zero-Dependency Node.js PaaS Demo
+# AWS Elastic Beanstalk — Simple Node.js In-Memory CRUD Demo
 
-A minimal, zero-dependency **Node.js** application ready to zip and deploy directly to **AWS Elastic Beanstalk** without external `npm install` overhead.
+A lightweight, zero-dependency **Node.js** CRUD application stored purely in memory (no database required)—ready to `.zip` and upload directly to **AWS Elastic Beanstalk**.
 
 ---
 
@@ -8,27 +8,25 @@ A minimal, zero-dependency **Node.js** application ready to zip and deploy direc
 
 | File | Description |
 |---|---|
-| [`server.js`](server.js) | Native Node.js HTTP server listening on `process.env.PORT \|\| 8080`, exposing `/`, `/health`, and `/api/info`. |
+| [`server.js`](server.js) | Native Node.js HTTP server (`PORT=8080`) with in-memory CRUD REST API (`/api/items`). |
 | [`package.json`](package.json) | Minimal Node.js manifest defining `npm start`. |
 | [`Procfile`](Procfile) | Explicit Elastic Beanstalk process entry point (`web: node server.js`). |
-| [`public/index.html`](public/index.html) | Live status dashboard displaying `APP_VERSION`, `ENV_NAME`, instance hostname, and health badge. |
+| [`public/index.html`](public/index.html) | Clean browser UI for creating, editing, toggling, deleting, and resetting items. |
 
 ---
 
-## 🏗️ Elastic Beanstalk Architecture
+## 🔗 API Endpoints (In-Memory)
 
-AWS Elastic Beanstalk is a **Platform-as-a-Service (PaaS)** orchestration layer that automatically provisions and manages the underlying AWS resources (EC2, Auto Scaling Group, Application Load Balancer, Security Groups, S3 version bucket, and CloudWatch Health Monitoring) from a single `.zip` bundle.
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/` | Serves the interactive CRUD web UI |
+| `GET` | `/api/items` | Lists all items currently in server memory |
+| `POST` | `/api/items` | Creates a new item (`{"title": "...", "note": "..."}`) |
+| `PUT` | `/api/items/:id` | Updates title, note, or done status |
+| `DELETE` | `/api/items/:id` | Deletes an item by ID |
+| `POST` | `/api/reset` | Resets in-memory array back to initial seed items |
 
-```text
-[Developer Zip Bundle]
-         │ (Upload to EB Console / CLI)
-         ▼
-[AWS Elastic Beanstalk]
-   ├── Application Load Balancer (Port 80 -> 8080)
-   ├── Auto Scaling Group (EC2 Amazon Linux 2023 + Node.js)
-   ├── Managed Nginx Reverse Proxy -> Node.js (PORT=8080)
-   └── Enhanced Health Reporting (GET /health)
-```
+*(Data lives in RAM—restarting or redeploying the Elastic Beanstalk environment resets items back to defaults.)*
 
 ---
 
@@ -36,7 +34,7 @@ AWS Elastic Beanstalk is a **Platform-as-a-Service (PaaS)** orchestration layer 
 
 > [!IMPORTANT]
 > **Zip the files inside this directory — NOT the parent folder itself!**
-> `package.json`, `Procfile`, and `server.js` must sit at the **root** of the `.zip` archive.
+> `package.json`, `Procfile`, and `server.js` must be at the **root** of the `.zip` archive.
 
 ### Linux / macOS / CloudShell:
 ```bash
@@ -52,21 +50,14 @@ Compress-Archive -Path package.json, Procfile, server.js, public -DestinationPat
 
 ## 🚀 Step 2: Deploy on AWS Elastic Beanstalk Console
 
-1. Open **AWS Elastic Beanstalk** -> Click **Create application** (or **Create environment**).
+1. Open **AWS Elastic Beanstalk** -> Click **Create environment**.
 2. **Environment Tier**: Choose **Web server environment**.
-3. **Platform**:
-   - Platform: **Node.js**
-   - Platform branch: **Node.js 20** or **Node.js 22** running on **64bit Amazon Linux 2023**.
-4. **Application code**:
-   - Choose **Upload your code** -> Select `eb-nodejs-demo.zip` -> Version label: `v1.0.0`.
+3. **Platform**: **Node.js** (`Node.js 20` or `Node.js 22` on **64bit Amazon Linux 2023**).
+4. **Application code**: Choose **Upload your code** -> Select `eb-nodejs-demo.zip` -> Version label: `v1.0.0`.
 5. **Service Access (AWS Academy Learner Lab)**:
-   - Service role: Use existing **`LabRole`**.
-   - EC2 instance profile: Select **`LabInstanceProfile`**.
-6. **Optional — Environment Properties** (*Step 5 -> Updates, monitoring, and logging*):
-   - `APP_VERSION` = `v1.0.0`
-   - `ENV_NAME` = `production`
-   - Health check path: `/health`
-7. Click **Submit** and wait ~3–5 minutes until Health turns **OK (Green)**, then open the generated `*.us-east-1.elasticbeanstalk.com` URL.
+   - Service role: **`LabRole`**
+   - EC2 instance profile: **`LabInstanceProfile`**
+6. Click **Submit** and wait ~3–5 minutes until Health turns **OK (Green)**, then open the `*.us-east-1.elasticbeanstalk.com` URL.
 
 ---
 
