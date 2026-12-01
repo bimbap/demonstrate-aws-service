@@ -6,3 +6,6 @@ lambda/
 cloudwatch/
 api-gateway/
 amplify/
+beanstalk/
+secrets-manager/
+sqs/

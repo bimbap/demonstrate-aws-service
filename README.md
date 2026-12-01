@@ -18,8 +18,11 @@ demonstrate-aws-service/
 ├── efs           <- Shared-NFS: Cross-AZ Shared Storage & Multi-Node Cluster
 ├── lambda        <- Serverless Compute, Cold Starts & Embedded Metric Format (EMF)
 ├── cloudwatch    <- Logs Insights, Custom Metric Filters, Alarms & Operations Dashboard
-├── api-gateway   <- Architecture, OpenAPI 3.0 Mock Integrations & Preflight CORS
-└── amplify       <- Global Web Hosting, Managed SSL, SPA Rewrites & CI/CD Pipeline
+├── api-gateway      <- Architecture, OpenAPI 3.0 Mock Integrations & Preflight CORS
+├── amplify          <- Global Web Hosting, Managed SSL, SPA Rewrites & CI/CD Pipeline
+├── beanstalk        <- Managed PaaS, Zero-Dep Node.js Zip App & Deployment Policies
+├── secrets-manager  <- Secret Lifecycle, Staging Labels, Rotation & CLI Hands-On
+└── sqs              <- Standard vs FIFO Queues, Long Polling, Visibility Timeout & DLQ
 ```
 
 ---
@@ -35,6 +38,9 @@ demonstrate-aws-service/
 | [`cloudwatch`](cloudwatch/) | **Amazon CloudWatch** | **Logs, Metrics & Alarms** | Log Groups/Streams, Metric Filters, CloudWatch Alarms (SNS alerts), CloudWatch Logs Insights queries, Monitoring Dashboards. | CloudWatch JSON, SQL Queries |
 | [`api-gateway`](api-gateway/) | **Amazon API Gateway** | **Mock APIs & CORS** | HTTP API vs REST API, OpenAPI 3.0 Mock Integrations (zero backend), Preflight CORS handling, Stage deployments. | OpenAPI 3.0, VTL Context, REST |
 | [`amplify`](amplify/) | **AWS Amplify** | **Amplify Hosting & SPA** | Global CloudFront CDN edge delivery, Auto SSL (ACM), Atomic Git CI/CD, SPA 200 Rewrite Rules, Environment variables. | HTML5, CSS3, Vanilla JS, amplify.yml |
+| [`beanstalk`](https://github.com/bimbap/demonstrate-aws-service/tree/beanstalk) | **AWS Elastic Beanstalk** | **Ready-to-Zip Node.js PaaS App** | Managed EC2/ALB/ASG provisioning, Zip deployment, Health checks (`/health`), Env properties, Rolling & Blue-Green deploys. | Node.js 20/22 (Zero Deps), Procfile |
+| [`secrets-manager`](https://github.com/bimbap/demonstrate-aws-service/tree/secrets-manager) | **AWS Secrets Manager** | **Secrets Lifecycle & CLI Guide** | Encrypted credential storage (KMS), Secrets Manager vs Parameter Store, Staging Labels (`AWSCURRENT`/`AWSPREVIOUS`), Rotation. | AWS CLI, JSON, IAM |
+| [`sqs`](https://github.com/bimbap/demonstrate-aws-service/tree/sqs) | **Amazon SQS** | **Async Queues & DLQ Guide** | Decoupled messaging, Standard vs FIFO Queues, Visibility Timeout, Long Polling, Dead-Letter Queues (DLQ) & Redrive. | AWS CLI, JSON |
 
 ---
 
