@@ -4,18 +4,6 @@ An end-to-end hands-on demonstration and production-ready Single Page Applicatio
 
 ---
 
-## 📁 Files in This Directory
-
-| File | Description |
-|---|---|
-| [`index.html`](index.html) | Semantic HTML5 SPA layout featuring Summit Hero, Sessions Catalog, Speaker Lineup, Ticket Tiers, Digital Lanyard Badge modal, and Edge Telemetry HUD. |
-| [`style.css`](style.css) | Modern dark obsidian theme with glassmorphic cards, AWS orange highlights, responsive grid layouts, and `@media print` rules for printing physical attendee badges. |
-| [`app.js`](app.js) | Zero-dependency client-side SPA hash router (`#/explore`, `#/speakers`, `#/tickets`, `#/my-pass`), category & search filtering, `localStorage` ticket persistence, and CloudFront edge latency ping. |
-| [`amplify.yml`](amplify.yml) | Official AWS Amplify Hosting build specification configuring static asset packaging and deployment artifacts. |
-| [`redirect-rules.json`](redirect-rules.json) | Regex SPA 200 rewrite rule definition required for deep client-side routing on CloudFront edge distributions. |
-
----
-
 ## 🌐 What is AWS Amplify Hosting?
 
 AWS Amplify Hosting provides fully managed, Git-based continuous deployment and hosting for fast, secure, and reliable static and server-side rendered (SSR) web applications.
@@ -26,6 +14,18 @@ Under the hood, AWS Amplify provisions and orchestrates:
 3. **AWS Certificate Manager (ACM)**: Free, auto-renewing SSL/TLS HTTPS certificates.
 4. **AWS Route 53**: Seamless custom domain and subdomain routing (`summit.yourdomain.com`).
 5. **Atomic Deployments**: Instant build promotions and one-click rollbacks with zero downtime.
+
+---
+
+## 📁 Files in This Directory
+
+| File | Description |
+|---|---|
+| [`index.html`](index.html) | Semantic HTML5 SPA layout featuring Summit Hero, Sessions Catalog, Speaker Lineup, Ticket Tiers, Digital Lanyard Badge modal, and Edge Telemetry HUD. |
+| [`style.css`](style.css) | Modern dark obsidian theme with glassmorphic cards, AWS orange highlights, responsive grid layouts, and `@media print` rules for printing physical attendee badges. |
+| [`app.js`](app.js) | Zero-dependency client-side SPA hash router (`#/explore`, `#/speakers`, `#/tickets`, `#/my-pass`), category & search filtering, `localStorage` ticket persistence, and CloudFront edge latency ping. |
+| [`amplify.yml`](amplify.yml) | Official AWS Amplify Hosting build specification configuring static asset packaging and deployment artifacts. |
+| [`redirect-rules.json`](redirect-rules.json) | Regex SPA 200 rewrite rule definition required for deep client-side routing on CloudFront edge distributions. |
 
 ---
 
