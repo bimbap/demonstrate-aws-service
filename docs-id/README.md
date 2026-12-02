@@ -1,6 +1,6 @@
 # Amazon EFS (Elastic File System) — Panduan Shared Storage Multi-AZ
 
-> 🇬🇧 **English**: Read the English documentation in [`../README.md`](../README.md)
+> **English**: Read the English documentation in [`../README.md`](../README.md)
 
 ---
 

@@ -1,6 +1,6 @@
 # Amazon EFS (Elastic File System) — Hands-On Guide & Tutorial
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 A comprehensive, competition-ready introduction and practical tutorial on **Amazon EFS (Elastic File System)** for AWS Cloud Computing practitioners and LKS competitors.
 
