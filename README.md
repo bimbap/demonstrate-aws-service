@@ -4,6 +4,17 @@ A modern, interactive background task processing engine web application designed
 
 ---
 
+## 🖥️ What is Amazon EC2?
+
+**Amazon Elastic Compute Cloud (EC2)** provides resizable, on-demand virtual servers (**instances**) in the AWS Cloud with full OS-level control over CPU, memory, storage, and networking.
+
+### Common Use Cases
+- **Web & Application Hosting**: Run Nginx, Node.js, Python, Java, or containerized workloads with predictable performance.
+- **Automated Bootstrapping**: Provision servers automatically on first boot using **EC2 UserData** scripts and Launch Templates.
+- **Elastic Scaling**: Combine with Application Load Balancers (ALB) and Auto Scaling Groups (ASG) for high availability across Availability Zones.
+
+---
+
 ## 📁 Files in This Directory
 
 | File | Description |
