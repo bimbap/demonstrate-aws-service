@@ -1,6 +1,6 @@
 # AWS Secrets Manager — Architecture & CLI Demonstration Material
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 A concise architectural guide and hands-on CLI lab for **AWS Secrets Manager**, covering encrypted credential storage, staging labels, automatic rotation, and comparison with Systems Manager Parameter Store.
 
