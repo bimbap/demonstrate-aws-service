@@ -1,5 +1,7 @@
 # EventPass — Tech Summit & Digital Badge Portal (AWS Amplify Demonstration)
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 An end-to-end hands-on demonstration and production-ready Single Page Application (SPA) designed to showcase **AWS Amplify Hosting**. EventPass is a realistic cloud conference portal featuring keynote exploration, speaker profiles, interactive tier selection, and instant digital lanyard badge generation with client-side state persistence.
 
 ---
@@ -21,11 +23,11 @@ Under the hood, AWS Amplify provisions and orchestrates:
 
 | File | Description |
 |---|---|
-| [`index.html`](index.html) | Semantic HTML5 SPA layout featuring Summit Hero, Sessions Catalog, Speaker Lineup, Ticket Tiers, Digital Lanyard Badge modal, and Edge Telemetry HUD. |
-| [`style.css`](style.css) | Modern dark obsidian theme with glassmorphic cards, AWS orange highlights, responsive grid layouts, and `@media print` rules for printing physical attendee badges. |
-| [`app.js`](app.js) | Zero-dependency client-side SPA hash router (`#/explore`, `#/speakers`, `#/tickets`, `#/my-pass`), category & search filtering, `localStorage` ticket persistence, and CloudFront edge latency ping. |
-| [`amplify.yml`](amplify.yml) | Official AWS Amplify Hosting build specification configuring static asset packaging and deployment artifacts. |
-| [`redirect-rules.json`](redirect-rules.json) | Regex SPA 200 rewrite rule definition required for deep client-side routing on CloudFront edge distributions. |
+| [`index.html`](app/index.html) | Semantic HTML5 SPA layout featuring Summit Hero, Sessions Catalog, Speaker Lineup, Ticket Tiers, Digital Lanyard Badge modal, and Edge Telemetry HUD. |
+| [`style.css`](app/style.css) | Modern dark obsidian theme with glassmorphic cards, AWS orange highlights, responsive grid layouts, and `@media print` rules for printing physical attendee badges. |
+| [`app.js`](app/app.js) | Zero-dependency client-side SPA hash router (`#/explore`, `#/speakers`, `#/tickets`, `#/my-pass`), category & search filtering, `localStorage` ticket persistence, and CloudFront edge latency ping. |
+| [`amplify.yml`](app/amplify.yml) | Official AWS Amplify Hosting build specification configuring static asset packaging and deployment artifacts. |
+| [`redirect-rules.json`](app/redirect-rules.json) | Regex SPA 200 rewrite rule definition required for deep client-side routing on CloudFront edge distributions. |
 
 ---
 
