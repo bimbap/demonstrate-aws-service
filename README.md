@@ -4,19 +4,6 @@ A comprehensive architectural guide and hands-on material for **Amazon API Gatew
 
 ---
 
-## 📁 Files in This Directory
-
-| File | Description |
-|---|---|
-| [`openapi-mock-spec.yaml`](openapi-mock-spec.yaml) | Complete OpenAPI 3.0 specification with AWS native `x-amazon-apigateway-integration: mock` extensions. Can be imported directly into AWS Console. |
-| [`curl-tests.sh`](curl-tests.sh) | Executable bash script demonstrating real HTTP calls (`GET`, `POST`, `OPTIONS`) to test endpoints. |
-| [`infrastructure/README.md`](infrastructure/README.md) | Architectural comparison matrix & decision tree across REST API, HTTP API, and WebSocket API. |
-| [`infrastructure/rest-api.md`](infrastructure/rest-api.md) | Deep dive into REST API (v1) infrastructure, VTL mock integration, API Keys, and CloudFormation. |
-| [`infrastructure/http-api.md`](infrastructure/http-api.md) | Deep dive into HTTP API (v2) infrastructure, payload format 2.0, native JWT/CORS, and VPC Link. |
-| [`infrastructure/websocket-api.md`](infrastructure/websocket-api.md) | Deep dive into WebSocket API (v2) infrastructure, `$connect`/`$disconnect` lifecycle, DynamoDB connection table, and `@connections` callback push. |
-
----
-
 ## 🌐 What is Amazon API Gateway?
 
 Amazon API Gateway is a fully managed service that makes it easy for developers to create, publish, maintain, monitor, and secure APIs at any scale. It acts as the **"Front Door"** for applications, sitting between client devices (web browsers, mobile apps) and backend services (AWS Lambda, EC2, HTTP endpoints, or VPC services).
@@ -36,6 +23,19 @@ Amazon API Gateway is a fully managed service that makes it easy for developers 
              ├── Lambda Proxy ───────> [AWS Lambda Function]
              └── HTTP / VPC Link ────> [EC2 / ALB / ECS]
 ```
+
+---
+
+## 📁 Files in This Directory
+
+| File | Description |
+|---|---|
+| [`openapi-mock-spec.yaml`](openapi-mock-spec.yaml) | Complete OpenAPI 3.0 specification with AWS native `x-amazon-apigateway-integration: mock` extensions. Can be imported directly into AWS Console. |
+| [`curl-tests.sh`](curl-tests.sh) | Executable bash script demonstrating real HTTP calls (`GET`, `POST`, `OPTIONS`) to test endpoints. |
+| [`infrastructure/README.md`](infrastructure/README.md) | Architectural comparison matrix & decision tree across REST API, HTTP API, and WebSocket API. |
+| [`infrastructure/rest-api.md`](infrastructure/rest-api.md) | Deep dive into REST API (v1) infrastructure, VTL mock integration, API Keys, and CloudFormation. |
+| [`infrastructure/http-api.md`](infrastructure/http-api.md) | Deep dive into HTTP API (v2) infrastructure, payload format 2.0, native JWT/CORS, and VPC Link. |
+| [`infrastructure/websocket-api.md`](infrastructure/websocket-api.md) | Deep dive into WebSocket API (v2) infrastructure, `$connect`/`$disconnect` lifecycle, DynamoDB connection table, and `@connections` callback push. |
 
 ---
 
