@@ -1,5 +1,7 @@
 # AWS Lambda Demonstration Materials — Quad-Flavor Architecture Matrix
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 Interactive demonstration packages for **AWS Lambda** presenting the complete $2 \times 2$ architectural matrix across **Languages** (Node.js & Python) and **Dependency Management Patterns** (Zero External Library vs With External Libraries):
 
 1. **Node.js (Zero-Lib)**: Pure Vanilla Node.js 20.x–26.x ESM with native global `fetch()` and `node:crypto`.
