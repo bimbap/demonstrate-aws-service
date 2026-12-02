@@ -1,6 +1,6 @@
 # EventPass — Tech Summit & Digital Badge Portal (AWS Amplify Demonstration)
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 An end-to-end hands-on demonstration and production-ready Single Page Application (SPA) designed to showcase **AWS Amplify Hosting**. EventPass is a realistic cloud conference portal featuring keynote exploration, speaker profiles, interactive tier selection, and instant digital lanyard badge generation with client-side state persistence.
 

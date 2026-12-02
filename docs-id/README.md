@@ -1,6 +1,6 @@
 # EventPass — Portal Tech Summit & Badge Digital (Demo AWS Amplify)
 
-> 🇬🇧 **English**: Read the English documentation in [`../README.md`](../README.md)
+> **English**: Read the English documentation in [`../README.md`](../README.md)
 
 ---
 
