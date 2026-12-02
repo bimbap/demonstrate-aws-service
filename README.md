@@ -1,5 +1,7 @@
 # Amazon CloudWatch — Logs, Metrics & Insights (Demonstration Material)
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 A practical, hands-on tutorial and reference architecture for **Amazon CloudWatch**, covering Log Groups, Log Streams, Metric Filters, CloudWatch Alarms, and CloudWatch Logs Insights.
 
 ---
