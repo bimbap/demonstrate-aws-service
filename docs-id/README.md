@@ -1,6 +1,6 @@
 # Amazon CloudWatch — Logs, Metrics, Alarms & Insights
 
-> 🇬🇧 **English**: Read the English documentation in [`../README.md`](../README.md)
+> **English**: Read the English documentation in [`../README.md`](../README.md)
 
 ---
 
