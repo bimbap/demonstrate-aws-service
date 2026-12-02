@@ -1,6 +1,6 @@
 # Amazon SQS — Panduan Antrean Pesan Asinkron & DLQ
 
-> 🇬🇧 **English**: Read the English documentation in [`../README.md`](../README.md)
+> **English**: Read the English documentation in [`../README.md`](../README.md)
 
 ---
 

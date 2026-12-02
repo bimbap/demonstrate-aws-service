@@ -1,6 +1,6 @@
 # Amazon SQS — Architecture & Async Messaging Demonstration Material
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 A concise architectural guide and hands-on CLI lab for **Amazon Simple Queue Service (SQS)**, covering Standard vs. FIFO queues, Visibility Timeout, Long Polling, and Dead-Letter Queues (DLQ).
 
