@@ -1,5 +1,7 @@
 # Amazon API Gateway — Architecture & Mock Demonstration Material
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 A comprehensive architectural guide and hands-on material for **Amazon API Gateway**, featuring zero-backend **Mock Integrations**, CORS handling, and OpenAPI 3.0 import.
 
 ---
@@ -30,8 +32,8 @@ Amazon API Gateway is a fully managed service that makes it easy for developers 
 
 | File | Description |
 |---|---|
-| [`openapi-mock-spec.yaml`](openapi-mock-spec.yaml) | Complete OpenAPI 3.0 specification with AWS native `x-amazon-apigateway-integration: mock` extensions. Can be imported directly into AWS Console. |
-| [`curl-tests.sh`](curl-tests.sh) | Executable bash script demonstrating real HTTP calls (`GET`, `POST`, `OPTIONS`) to test endpoints. |
+| [`demo/openapi-mock-spec.yaml`](demo/openapi-mock-spec.yaml) | Complete OpenAPI 3.0 specification with AWS native `x-amazon-apigateway-integration: mock` extensions. Can be imported directly into AWS Console. |
+| [`demo/curl-tests.sh`](demo/curl-tests.sh) | Executable bash script demonstrating real HTTP calls (`GET`, `POST`, `OPTIONS`) to test endpoints. |
 | [`infrastructure/README.md`](infrastructure/README.md) | Architectural comparison matrix & decision tree across REST API, HTTP API, and WebSocket API. |
 | [`infrastructure/rest-api.md`](infrastructure/rest-api.md) | Deep dive into REST API (v1) infrastructure, VTL mock integration, API Keys, and CloudFormation. |
 | [`infrastructure/http-api.md`](infrastructure/http-api.md) | Deep dive into HTTP API (v2) infrastructure, payload format 2.0, native JWT/CORS, and VPC Link. |
@@ -94,7 +96,7 @@ With **Mock Integrations**, API Gateway itself synthesizes HTTP responses direct
 1. Open the **Amazon API Gateway Console**.
 2. Click **Create API** -> Choose **REST API** -> Click **Build**.
 3. Choose **Import from OpenAPI**:
-   - Paste or upload the contents of [`openapi-mock-spec.yaml`](openapi-mock-spec.yaml).
+   - Paste or upload the contents of [`demo/openapi-mock-spec.yaml`](demo/openapi-mock-spec.yaml).
 4. Click **Import**.
 5. Once imported, click **Deploy API**:
    - **Stage**: `*New Stage*`
