@@ -1,5 +1,7 @@
 # Amazon SQS — Architecture & Async Messaging Demonstration Material
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 A concise architectural guide and hands-on CLI lab for **Amazon Simple Queue Service (SQS)**, covering Standard vs. FIFO queues, Visibility Timeout, Long Polling, and Dead-Letter Queues (DLQ).
 
 ---
@@ -28,8 +30,8 @@ A concise architectural guide and hands-on CLI lab for **Amazon Simple Queue Ser
 | File | Description |
 |---|---|
 | [`README.md`](README.md) | Architectural overview, Standard vs. FIFO comparison, core SQS mechanics, and hands-on console/CLI walkthrough. |
-| [`sample-message.json`](sample-message.json) | Sample JSON order event payload for queue ingestion tests. |
-| [`cli-demo.sh`](cli-demo.sh) | Executable AWS CLI lab creating a DLQ + Main Queue (`RedrivePolicy`), sending, long-polling, and deleting a message. |
+| [`demo/sample-message.json`](demo/sample-message.json) | Sample JSON order event payload for queue ingestion tests. |
+| [`demo/cli-demo.sh`](demo/cli-demo.sh) | Executable AWS CLI lab creating a DLQ + Main Queue (`RedrivePolicy`), sending, long-polling, and deleting a message. |
 
 ---
 
@@ -71,10 +73,10 @@ A concise architectural guide and hands-on CLI lab for **Amazon Simple Queue Ser
    - Receive message wait time: **`20` seconds** (Long Polling)
    - Dead-letter queue: **Enabled** -> Select `lks-demo-orders-queue-dlq`, Maximum receives: **`3`**.
 4. Open `lks-demo-orders-queue` -> Click **Send and receive messages**:
-   - Paste [`sample-message.json`](sample-message.json) -> Click **Send message**.
+   - Paste [`demo/sample-message.json`](demo/sample-message.json) -> Click **Send message**.
    - Click **Poll for messages** -> Inspect the message -> Delete it after processing.
 
 ### Method 2: AWS CloudShell / CLI
 ```bash
-bash cli-demo.sh lks-demo-orders-queue
+cd demo && bash cli-demo.sh lks-demo-orders-queue
 ```
