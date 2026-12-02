@@ -1,6 +1,6 @@
 # AWS Elastic Beanstalk — Demo CRUD Node.js Sederhana (In-Memory)
 
-> 🇬🇧 **English**: Read the English documentation in [`../README.md`](../README.md)
+> **English**: Read the English documentation in [`../README.md`](../README.md)
 
 ---
 

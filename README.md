@@ -1,6 +1,6 @@
 # AWS Elastic Beanstalk — Simple Node.js In-Memory CRUD Demo
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 A lightweight, zero-dependency **Node.js** CRUD application stored purely in memory (no database required)—ready to `.zip` and upload directly to **AWS Elastic Beanstalk**.
 
