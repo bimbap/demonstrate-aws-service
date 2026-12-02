@@ -1,5 +1,7 @@
 # AWS Secrets Manager — Architecture & CLI Demonstration Material
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 A concise architectural guide and hands-on CLI lab for **AWS Secrets Manager**, covering encrypted credential storage, staging labels, automatic rotation, and comparison with Systems Manager Parameter Store.
 
 ---
@@ -25,8 +27,8 @@ A concise architectural guide and hands-on CLI lab for **AWS Secrets Manager**, 
 | File | Description |
 |---|---|
 | [`README.md`](README.md) | Architectural overview, comparison matrix, security best practices, and hands-on console/CLI walkthrough. |
-| [`sample-secret.json`](sample-secret.json) | Example structured JSON secret payload (database credentials & API key). |
-| [`cli-demo.sh`](cli-demo.sh) | Executable AWS CLI walkthrough (`create-secret`, `get-secret-value`, `put-secret-value`, `list-secret-version-ids`). |
+| [`demo/sample-secret.json`](demo/sample-secret.json) | Example structured JSON secret payload (database credentials & API key). |
+| [`demo/cli-demo.sh`](demo/cli-demo.sh) | Executable AWS CLI walkthrough (`create-secret`, `get-secret-value`, `put-secret-value`, `list-secret-version-ids`). |
 | [`secret-types/README.md`](secret-types/README.md) | Comparison matrix & decision guide across all AWS Secrets Manager connection/secret types. |
 | [`secret-types/rds.md`](secret-types/rds.md) | Amazon RDS & Aurora credentials schema, Single vs. Alternating User rotation, and VPC networking. |
 | [`secret-types/redshift.md`](secret-types/redshift.md) | Amazon Redshift cluster credentials, Data API integration, and managed rotation. |
@@ -60,14 +62,14 @@ Every time a secret value is updated (`put-secret-value` or rotated), Secrets Ma
 
 ### Method 1: AWS Console (2 Minutes)
 1. Open **AWS Secrets Manager** (`us-east-1`) -> Click **Store a new secret**.
-2. Choose **Other type of secret** -> Switch to **Plaintext** tab and paste [`sample-secret.json`](sample-secret.json).
+2. Choose **Other type of secret** -> Switch to **Plaintext** tab and paste [`demo/sample-secret.json`](demo/sample-secret.json).
 3. Encryption key: keep `aws/secretsmanager` (default KMS key).
 4. Secret name: `lks/demo/app-credentials` -> Click **Next** -> Keep automatic rotation disabled for lab -> Click **Store**.
 5. Open the secret -> Click **Retrieve secret value** to inspect key/value pairs.
 
 ### Method 2: AWS CloudShell / CLI
 ```bash
-bash cli-demo.sh lks/demo/app-credentials
+cd demo && bash cli-demo.sh lks/demo/app-credentials
 ```
 
 ---
