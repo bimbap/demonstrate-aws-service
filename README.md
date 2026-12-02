@@ -1,5 +1,7 @@
 # AWS Elastic Beanstalk — Simple Node.js In-Memory CRUD Demo
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 A lightweight, zero-dependency **Node.js** CRUD application stored purely in memory (no database required)—ready to `.zip` and upload directly to **AWS Elastic Beanstalk**.
 
 ---
@@ -19,10 +21,10 @@ A lightweight, zero-dependency **Node.js** CRUD application stored purely in mem
 
 | File | Description |
 |---|---|
-| [`server.js`](server.js) | Native Node.js HTTP server (`PORT=8080`) with in-memory CRUD REST API (`/api/items`). |
-| [`package.json`](package.json) | Minimal Node.js manifest defining `npm start`. |
-| [`Procfile`](Procfile) | Explicit Elastic Beanstalk process entry point (`web: node server.js`). |
-| [`public/index.html`](public/index.html) | Clean browser UI for creating, editing, toggling, deleting, and resetting items. |
+| [`app/server.js`](app/server.js) | Native Node.js HTTP server (`PORT=8080`) with in-memory CRUD REST API (`/api/items`). |
+| [`app/package.json`](app/package.json) | Minimal Node.js manifest defining `npm start`. |
+| [`app/Procfile`](app/Procfile) | Explicit Elastic Beanstalk process entry point (`web: node server.js`). |
+| [`app/public/index.html`](app/public/index.html) | Clean browser UI for creating, editing, toggling, deleting, and resetting items. |
 
 ---
 
@@ -49,12 +51,12 @@ A lightweight, zero-dependency **Node.js** CRUD application stored purely in mem
 
 ### Linux / macOS / CloudShell:
 ```bash
-zip -r eb-nodejs-demo.zip package.json Procfile server.js public/
+cd app && zip -r ../eb-nodejs-demo.zip package.json Procfile server.js public/
 ```
 
 ### Windows PowerShell:
 ```powershell
-Compress-Archive -Path package.json, Procfile, server.js, public -DestinationPath eb-nodejs-demo.zip -Force
+cd app; Compress-Archive -Path package.json, Procfile, server.js, public -DestinationPath ../eb-nodejs-demo.zip -Force
 ```
 
 ---
