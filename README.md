@@ -10,6 +10,17 @@ Interactive demonstration packages for **AWS Lambda** presenting the complete $2
 
 ---
 
+## ⚡ What is AWS Lambda?
+
+**AWS Lambda** is a **serverless, event-driven compute service** that runs your code automatically in response to triggers (HTTP requests via API Gateway, S3 uploads, SQS messages, or schedules) without provisioning or managing servers.
+
+### Common Use Cases
+- **Serverless REST/HTTP APIs**: Pair with Amazon API Gateway and DynamoDB for auto-scaling, pay-per-request backends.
+- **Event-Driven Automation**: Process file uploads, database streams, or queue messages asynchronously.
+- **Zero-Idle Compute Cost**: Billed strictly per invocation and execution duration (milliseconds), scaling automatically from zero to thousands of concurrent executions.
+
+---
+
 ## ⚖️ Architectural Matrix Comparison
 
 | Dimension | Node.js (Zero-Lib) | Node.js (With-Lib) | Node.js (CRUD API GW) | Python (Zero-Lib) | Python (With-Lib) |
