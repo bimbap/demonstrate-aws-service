@@ -1,6 +1,6 @@
 # Pustaka — Arsip Buku Digital (Demo Amazon S3)
 
-> 🇬🇧 **English**: Read the English documentation in [`../README.md`](../README.md)
+> **English**: Read the English documentation in [`../README.md`](../README.md)
 
 ---
 

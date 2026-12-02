@@ -1,6 +1,6 @@
 # Pustaka — Digital Book Archive (Amazon S3 Demonstration Material)
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 An interactive, responsive digital book archive application designed to demonstrate **Amazon S3 Object Storage & Static Website Hosting**.
 
