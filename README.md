@@ -4,6 +4,17 @@ An interactive, responsive digital book archive application designed to demonstr
 
 ---
 
+## 🪣 What is Amazon S3?
+
+**Amazon Simple Storage Service (S3)** is a highly durable (`99.999999999%` / 11 nines), infinitely scalable **object storage service** designed to store and retrieve any amount of data from anywhere on the web.
+
+### Common Use Cases
+- **Static Website Hosting**: Host HTML/CSS/JS SPAs directly from a bucket or globally via Amazon CloudFront (OAC).
+- **Media, Assets & Backups**: Store user uploads, certificates, logs, and database backups with Lifecycle transition rules (Standard -> IA -> Glacier).
+- **Data Lakes & Event Triggers**: Trigger AWS Lambda or EventBridge automatically whenever objects are created or deleted.
+
+---
+
 ## 📁 Files in This Directory
 
 | File | Description |
