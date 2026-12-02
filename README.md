@@ -1,6 +1,6 @@
 # AWS Lambda Demonstration Materials — Quad-Flavor Architecture Matrix
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 Interactive demonstration packages for **AWS Lambda** presenting the complete $2 \times 2$ architectural matrix across **Languages** (Node.js & Python) and **Dependency Management Patterns** (Zero External Library vs With External Libraries):
 
