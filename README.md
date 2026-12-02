@@ -1,6 +1,6 @@
 # TaskFlow — EC2 Background Compute Engine (Demonstration Material)
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 A modern, interactive background task processing engine web application designed to demonstrate **Amazon EC2 compute capabilities, CPU/RAM workload dynamics, and worker concurrency**.
 

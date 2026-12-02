@@ -1,6 +1,6 @@
 # TaskFlow — Demo Compute Engine & UserData (Amazon EC2)
 
-> 🇬🇧 **English**: Read the English documentation in [`../README.md`](../README.md)
+> **English**: Read the English documentation in [`../README.md`](../README.md)
 
 ---
 
