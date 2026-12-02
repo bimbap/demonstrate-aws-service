@@ -1,5 +1,7 @@
 # AWS Systems Manager Parameter Store — Configuration & Secrets Guide
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 A concise architectural guide and hands-on CLI lab for **AWS Systems Manager (SSM) Parameter Store**, focused on hierarchical environment configuration, `SecureString` KMS encryption, and bulk env loading via `GetParametersByPath`.
 
 ---
@@ -26,8 +28,8 @@ A concise architectural guide and hands-on CLI lab for **AWS Systems Manager (SS
 | File | Description |
 |---|---|
 | [`README.md`](README.md) | Architectural overview, data types, Standard vs. Advanced tiers, and hands-on console/CLI lab. |
-| [`sample-parameters.json`](sample-parameters.json) | Example hierarchical parameters (`String`, `StringList`, `SecureString`). |
-| [`cli-demo.sh`](cli-demo.sh) | Executable AWS CLI lab (`put-parameter`, `get-parameter --with-decryption`, `get-parameters-by-path`). |
+| [`demo/sample-parameters.json`](demo/sample-parameters.json) | Example hierarchical parameters (`String`, `StringList`, `SecureString`). |
+| [`demo/cli-demo.sh`](demo/cli-demo.sh) | Executable AWS CLI lab (`put-parameter`, `get-parameter --with-decryption`, `get-parameters-by-path`). |
 
 ---
 
@@ -64,7 +66,7 @@ A concise architectural guide and hands-on CLI lab for **AWS Systems Manager (SS
 
 ### Method 2: AWS CloudShell / CLI
 ```bash
-bash cli-demo.sh /lks/demo
+cd demo && bash cli-demo.sh /lks/demo
 ```
 
 ---
