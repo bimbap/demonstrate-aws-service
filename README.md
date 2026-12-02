@@ -4,6 +4,17 @@ A practical, hands-on tutorial and reference architecture for **Amazon CloudWatc
 
 ---
 
+## 📊 What is Amazon CloudWatch?
+
+**Amazon CloudWatch** is AWS's unified **observability and monitoring service** that collects logs, metrics, and events from AWS resources and applications in real time.
+
+### Common Use Cases
+- **Centralized Logging & Querying**: Aggregate stdout/stderr logs in Log Groups and run fast queries with **CloudWatch Logs Insights**.
+- **Custom Metrics & Dashboards**: Track application KPIs, latency, and error rates using Metric Filters or Embedded Metric Format (EMF).
+- **Automated Alerting & Scaling**: Trigger **CloudWatch Alarms** to notify operators via Amazon SNS or trigger EC2 Auto Scaling actions.
+
+---
+
 ## 📁 Files in This Directory
 
 | File | Description |
