@@ -4,21 +4,6 @@ A concise architectural guide and hands-on CLI lab for **AWS Secrets Manager**, 
 
 ---
 
-## 📁 Files in This Directory
-
-| File | Description |
-|---|---|
-| [`README.md`](README.md) | Architectural overview, comparison matrix, security best practices, and hands-on console/CLI walkthrough. |
-| [`sample-secret.json`](sample-secret.json) | Example structured JSON secret payload (database credentials & API key). |
-| [`cli-demo.sh`](cli-demo.sh) | Executable AWS CLI walkthrough (`create-secret`, `get-secret-value`, `put-secret-value`, `list-secret-version-ids`). |
-| [`secret-types/README.md`](secret-types/README.md) | Comparison matrix & decision guide across all AWS Secrets Manager connection/secret types. |
-| [`secret-types/rds.md`](secret-types/rds.md) | Amazon RDS & Aurora credentials schema, Single vs. Alternating User rotation, and VPC networking. |
-| [`secret-types/redshift.md`](secret-types/redshift.md) | Amazon Redshift cluster credentials, Data API integration, and managed rotation. |
-| [`secret-types/documentdb.md`](secret-types/documentdb.md) | Amazon DocumentDB (MongoDB-compatible) credentials and TLS CA bundle (`global-bundle.pem`) requirements. |
-| [`secret-types/other-secrets.md`](secret-types/other-secrets.md) | Self-hosted EC2/on-prem databases and arbitrary API keys / OAuth / JWT secrets. |
-
----
-
 ## 🔐 What is AWS Secrets Manager?
 
 **AWS Secrets Manager** enables applications to securely store, retrieve, and automatically rotate sensitive credentials (database passwords, API keys, OAuth tokens) at runtime via IAM—eliminating hardcoded secrets in source code or `.env` files.
@@ -32,6 +17,21 @@ A concise architectural guide and hands-on CLI lab for **AWS Secrets Manager**, 
    ├── AWSPREVIOUS (Previous version for safe rollback)
    └── Automatic Rotation ──> [AWS Lambda Rotation Function] ──> [Amazon RDS / DB]
 ```
+
+---
+
+## 📁 Files in This Directory
+
+| File | Description |
+|---|---|
+| [`README.md`](README.md) | Architectural overview, comparison matrix, security best practices, and hands-on console/CLI walkthrough. |
+| [`sample-secret.json`](sample-secret.json) | Example structured JSON secret payload (database credentials & API key). |
+| [`cli-demo.sh`](cli-demo.sh) | Executable AWS CLI walkthrough (`create-secret`, `get-secret-value`, `put-secret-value`, `list-secret-version-ids`). |
+| [`secret-types/README.md`](secret-types/README.md) | Comparison matrix & decision guide across all AWS Secrets Manager connection/secret types. |
+| [`secret-types/rds.md`](secret-types/rds.md) | Amazon RDS & Aurora credentials schema, Single vs. Alternating User rotation, and VPC networking. |
+| [`secret-types/redshift.md`](secret-types/redshift.md) | Amazon Redshift cluster credentials, Data API integration, and managed rotation. |
+| [`secret-types/documentdb.md`](secret-types/documentdb.md) | Amazon DocumentDB (MongoDB-compatible) credentials and TLS CA bundle (`global-bundle.pem`) requirements. |
+| [`secret-types/other-secrets.md`](secret-types/other-secrets.md) | Self-hosted EC2/on-prem databases and arbitrary API keys / OAuth / JWT secrets. |
 
 ---
 
