@@ -1,6 +1,6 @@
 # Amazon API Gateway — Architecture & Mock Demonstration Material
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 A comprehensive architectural guide and hands-on material for **Amazon API Gateway**, featuring zero-backend **Mock Integrations**, CORS handling, and OpenAPI 3.0 import.
 

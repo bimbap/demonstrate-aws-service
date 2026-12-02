@@ -1,6 +1,6 @@
 # Amazon API Gateway — Arsitektur & Demo Mock API
 
-> 🇬🇧 **English**: Read the English documentation in [`../README.md`](../README.md)
+> **English**: Read the English documentation in [`../README.md`](../README.md)
 
 ---
 
@@ -21,10 +21,10 @@
 |---|---|
 | [`../demo/openapi-mock-spec.yaml`](../demo/openapi-mock-spec.yaml) | Spesifikasi OpenAPI 3.0 lengkap dengan ekstensi `mock` yang bisa langsung di-import ke AWS Console. |
 | [`../demo/curl-tests.sh`](../demo/curl-tests.sh) | Script pengujian endpoint (`GET /health`, `GET /products`, `POST /orders`, `OPTIONS`) via `curl`. |
-| [`../infrastructure/README.md`](../infrastructure/README.md) | Matriks perbandingan **REST API vs HTTP API vs WebSocket API**. |
-| [`../infrastructure/rest-api.md`](../infrastructure/rest-api.md) | Detail arsitektur REST API (v1), VTL, API Keys, dan Caching. |
-| [`../infrastructure/http-api.md`](../infrastructure/http-api.md) | Detail arsitektur HTTP API (v2) yang lebih murah & cepat. |
-| [`../infrastructure/websocket-api.md`](../infrastructure/websocket-api.md) | Detail arsitektur WebSocket API dua arah (`$connect`, `$disconnect`). |
+| [`infrastructure/README.md`](infrastructure/README.md) | Matriks perbandingan **REST API vs HTTP API vs WebSocket API**. |
+| [`infrastructure/rest-api.md`](infrastructure/rest-api.md) | Detail arsitektur REST API (v1), VTL, API Keys, dan Caching. |
+| [`infrastructure/http-api.md`](infrastructure/http-api.md) | Detail arsitektur HTTP API (v2) yang lebih murah & cepat. |
+| [`infrastructure/websocket-api.md`](infrastructure/websocket-api.md) | Detail arsitektur WebSocket API dua arah (`$connect`, `$disconnect`). |
 
 ---
 
