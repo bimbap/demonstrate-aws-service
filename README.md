@@ -1,5 +1,7 @@
 # TaskFlow — EC2 Background Compute Engine (Demonstration Material)
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 A modern, interactive background task processing engine web application designed to demonstrate **Amazon EC2 compute capabilities, CPU/RAM workload dynamics, and worker concurrency**.
 
 ---
@@ -19,8 +21,8 @@ A modern, interactive background task processing engine web application designed
 
 | File | Description |
 |---|---|
-| [`index.html`](index.html) | Standalone single-page web application (HTML, CSS, JS) with live server vitals HUD, worker thread queue, and job execution simulator. |
-| [`user-data.sh`](user-data.sh) | EC2 UserData bootstrap script for **Ubuntu 22.04 / 24.04 LTS** focused purely on **Server & Nginx Preparation** (updates apt, installs Nginx, Git, Curl, JQ, and configures web root permissions). |
+| [`app/index.html`](app/index.html) | Standalone single-page web application (HTML, CSS, JS) with live server vitals HUD, worker thread queue, and job execution simulator. |
+| [`scripts/user-data.sh`](scripts/user-data.sh) | EC2 UserData bootstrap script for **Ubuntu 22.04 / 24.04 LTS** focused purely on **Server & Nginx Preparation** (updates apt, installs Nginx, Git, Curl, JQ, and configures web root permissions). |
 
 ---
 
@@ -44,7 +46,7 @@ The UserData script is dedicated strictly to **server environment preparation**:
 - **Security Group Inbound Rules**:
   - `HTTP` (Port 80): `0.0.0.0/0`
   - `SSH` (Port 22): `My IP` or `0.0.0.0/0`
-- **User data**: Paste [`user-data.sh`](user-data.sh) into **Advanced Details** -> **User data**.
+- **User data**: Paste [`scripts/user-data.sh`](scripts/user-data.sh) into **Advanced Details** -> **User data**.
 
 ---
 
