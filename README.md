@@ -1,5 +1,7 @@
 # Pustaka — Digital Book Archive (Amazon S3 Demonstration Material)
 
+> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+
 An interactive, responsive digital book archive application designed to demonstrate **Amazon S3 Object Storage & Static Website Hosting**.
 
 ---
@@ -19,7 +21,7 @@ An interactive, responsive digital book archive application designed to demonstr
 
 | File | Description |
 |---|---|
-| [`index.html`](index.html) | Standalone single-page application (HTML5, Vanilla CSS, JS) featuring an editorial book catalog, search and category filtering, add/delete book object forms, and a dynamic digital loan receipt popup. |
+| [`app/index.html`](app/index.html) | Standalone single-page application (HTML5, Vanilla CSS, JS) featuring an editorial book catalog, search and category filtering, add/delete book object forms, and a dynamic digital loan receipt popup. |
 
 ---
 
@@ -73,7 +75,7 @@ An interactive, responsive digital book archive application designed to demonstr
    - Click **Save changes**.
 
 4. **Upload `index.html`**:
-   - Go to the **Objects** tab -> Click **Upload** -> Select [`index.html`](index.html) -> Click **Upload**.
+   - Go to the **Objects** tab -> Click **Upload** -> Select [`app/index.html`](app/index.html) -> Click **Upload**.
 
 5. **Access the Web App**:
    - Return to the **Properties** tab -> **Static website hosting**.
@@ -111,7 +113,7 @@ aws s3api put-bucket-policy --bucket pustaka-archive-demo-2026 --policy '{
 }'
 
 # 5. Upload index.html with public-read and HTML content-type
-aws s3 cp index.html s3://pustaka-archive-demo-2026/index.html \
+aws s3 cp app/index.html s3://pustaka-archive-demo-2026/index.html \
   --content-type "text/html"
 ```
 
@@ -199,4 +201,4 @@ Keeps the rest of the bucket private while exposing only objects inside `public/
 
 ## 💻 Local Preview
 
-Simply double-click [`index.html`](index.html) in your file explorer or open it in any modern browser (Chrome, Edge, Firefox, Safari). Zero dependencies required.
+Simply double-click [`app/index.html`](app/index.html) in your file explorer or open it in any modern browser (Chrome, Edge, Firefox, Safari). Zero dependencies required.
