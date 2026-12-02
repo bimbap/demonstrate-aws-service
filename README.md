@@ -4,16 +4,6 @@ A concise architectural guide and hands-on CLI lab for **Amazon Simple Queue Ser
 
 ---
 
-## 📁 Files in This Directory
-
-| File | Description |
-|---|---|
-| [`README.md`](README.md) | Architectural overview, Standard vs. FIFO comparison, core SQS mechanics, and hands-on console/CLI walkthrough. |
-| [`sample-message.json`](sample-message.json) | Sample JSON order event payload for queue ingestion tests. |
-| [`cli-demo.sh`](cli-demo.sh) | Executable AWS CLI lab creating a DLQ + Main Queue (`RedrivePolicy`), sending, long-polling, and deleting a message. |
-
----
-
 ## 📬 What is Amazon SQS?
 
 **Amazon SQS** is a fully managed message queuing service that **decouples** microservices, distributed systems, and serverless applications. Instead of calling a slow backend synchronously, a producer drops a message into SQS and responds immediately while independent consumers process messages at their own pace.
@@ -30,6 +20,16 @@ A concise architectural guide and hands-on CLI lab for **Amazon Simple Queue Ser
               ▼
 [Consumer: Worker EC2 / Lambda / ECS]
 ```
+
+---
+
+## 📁 Files in This Directory
+
+| File | Description |
+|---|---|
+| [`README.md`](README.md) | Architectural overview, Standard vs. FIFO comparison, core SQS mechanics, and hands-on console/CLI walkthrough. |
+| [`sample-message.json`](sample-message.json) | Sample JSON order event payload for queue ingestion tests. |
+| [`cli-demo.sh`](cli-demo.sh) | Executable AWS CLI lab creating a DLQ + Main Queue (`RedrivePolicy`), sending, long-polling, and deleting a message. |
 
 ---
 
