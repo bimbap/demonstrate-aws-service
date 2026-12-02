@@ -1,6 +1,6 @@
 # AWS Systems Manager Parameter Store — Configuration & Secrets Guide
 
-> 🇮🇩 **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
+> **Bahasa Indonesia**: Baca versi Bahasa Indonesia di [`docs-id/README.md`](docs-id/README.md)
 
 A concise architectural guide and hands-on CLI lab for **AWS Systems Manager (SSM) Parameter Store**, focused on hierarchical environment configuration, `SecureString` KMS encryption, and bulk env loading via `GetParametersByPath`.
 

@@ -1,6 +1,6 @@
 # AWS Systems Manager Parameter Store — Panduan Konfigurasi & SecureString
 
-> 🇬🇧 **English**: Read the English documentation in [`../README.md`](../README.md)
+> **English**: Read the English documentation in [`../README.md`](../README.md)
 
 ---
 
