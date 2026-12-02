@@ -4,6 +4,17 @@ A lightweight, zero-dependency **Node.js** CRUD application stored purely in mem
 
 ---
 
+## 🌱 What is AWS Elastic Beanstalk?
+
+**AWS Elastic Beanstalk** is a managed **Platform-as-a-Service (PaaS)** that lets developers deploy and scale web applications simply by uploading source code (such as a `.zip` bundle), without manually configuring servers or load balancers.
+
+### Common Use Cases
+- **Rapid Web App Deployment**: Automatically provisions EC2, Auto Scaling, Application Load Balancer, Security Groups, and health monitoring.
+- **Zero-Downtime Releases**: Supports built-in Rolling, Immutable, and Blue/Green (URL swap) deployment policies.
+- **Multi-Runtime Hosting**: Supports Node.js, Python, Java, Go, .NET, PHP, Ruby, and Docker out of the box.
+
+---
+
 ## 📁 Files in This Directory
 
 | File | Description |
