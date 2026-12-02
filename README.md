@@ -4,16 +4,6 @@ A concise architectural guide and hands-on CLI lab for **AWS Systems Manager (SS
 
 ---
 
-## 📁 Files in This Directory
-
-| File | Description |
-|---|---|
-| [`README.md`](README.md) | Architectural overview, data types, Standard vs. Advanced tiers, and hands-on console/CLI lab. |
-| [`sample-parameters.json`](sample-parameters.json) | Example hierarchical parameters (`String`, `StringList`, `SecureString`). |
-| [`cli-demo.sh`](cli-demo.sh) | Executable AWS CLI lab (`put-parameter`, `get-parameter --with-decryption`, `get-parameters-by-path`). |
-
----
-
 ## 🗂️ What is AWS SSM Parameter Store?
 
 **Parameter Store** (a capability of AWS Systems Manager) provides secure, hierarchical storage for application configuration data and secrets. Instead of scattering `.env` files across EC2 instances or Lambda functions, applications fetch centralized configuration by path at startup.
@@ -28,6 +18,16 @@ A concise architectural guide and hands-on CLI lab for **AWS Systems Manager (SS
    ├── /lks/prod/DB_HOST          (String)
    └── /lks/prod/DB_PASSWORD      (SecureString - KMS Encrypted)
 ```
+
+---
+
+## 📁 Files in This Directory
+
+| File | Description |
+|---|---|
+| [`README.md`](README.md) | Architectural overview, data types, Standard vs. Advanced tiers, and hands-on console/CLI lab. |
+| [`sample-parameters.json`](sample-parameters.json) | Example hierarchical parameters (`String`, `StringList`, `SecureString`). |
+| [`cli-demo.sh`](cli-demo.sh) | Executable AWS CLI lab (`put-parameter`, `get-parameter --with-decryption`, `get-parameters-by-path`). |
 
 ---
 
