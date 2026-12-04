@@ -20,7 +20,7 @@
 | File | Deskripsi |
 |---|---|
 | [`../demo/sample-secret.json`](../demo/sample-secret.json) | Contoh struktur JSON secret (kredensial database & API key). |
-| [`../demo/cli-demo.sh`](../demo/cli-demo.sh) | Script CLI hands-on (`create-secret`, `get-secret-value`, `put-secret-value`, `list-secret-version-ids`). |
+| [`../demo/cli-demo.sh`](../demo/cli-demo.sh) | *(Opsional)* Script CLI hands-on bagi yang ingin mencoba lewat terminal/CloudShell. |
 | [`secret-types/README.md`](secret-types/README.md) | Matriks perbandingan & panduan memilih jenis Secret / Connection Type. |
 | [`secret-types/rds.md`](secret-types/rds.md) | Kredensial **Amazon RDS / Aurora**, rotasi *Single vs Alternating Users*, & VPC Endpoint. |
 | [`secret-types/redshift.md`](secret-types/redshift.md) | Kredensial **Amazon Redshift** (`port 5439`) & integrasi Redshift Data API. |
@@ -29,38 +29,22 @@
 
 ---
 
-## 🧪 Lab Praktek Bertahap (Full Console & CloudShell)
+## 🧪 Lab Praktek Simpel (100% AWS Console)
 
-### Lab 1 — Simpan & Ambil Secret JSON di Console
-1. Buka **AWS Secrets Manager** (`us-east-1`) $\rightarrow$ **Store a new secret**.
-2. Pilih **Other type of secret** $\rightarrow$ tab **Plaintext** $\rightarrow$ tempel isi [`../demo/sample-secret.json`](../demo/sample-secret.json).
-3. Secret name: `lks/demo/app-credentials` $\rightarrow$ klik **Next** $\rightarrow$ **Next** $\rightarrow$ **Store**.
-4. Buka secret tersebut $\rightarrow$ klik **Retrieve secret value** untuk melihat pasangan key/value.
+### Lab 1 — Simpan & Baca Secret JSON
+1. Buka **AWS Secrets Manager** (`us-east-1`) $\rightarrow$ klik **Store a new secret**.
+2. Pilih **Other type of secret**:
+   - Bisa isi lewat tab **Key/value** (misal `db_user = app_service`, `db_password = Password123!`, `api_key = demo-001`), **atau**
+   - Pindah ke tab **Plaintext** lalu tempel isi [`../demo/sample-secret.json`](../demo/sample-secret.json).
+3. Encryption key biarkan default (`aws/secretsmanager`) $\rightarrow$ klik **Next**.
+4. Isi **Secret name**: `lks/demo/app-credentials` $\rightarrow$ klik **Next** $\rightarrow$ biarkan rotasi default (off) $\rightarrow$ klik **Next** $\rightarrow$ klik **Store**.
+5. Buka `lks/demo/app-credentials` $\rightarrow$ scroll ke **Secret value** $\rightarrow$ klik **Retrieve secret value** untuk melihat isinya.
 
-### Lab 2 — Eksperimen Staging Labels (`AWSCURRENT` vs `AWSPREVIOUS`)
-1. Di halaman detail secret, klik **Retrieve secret value** $\rightarrow$ **Edit** $\rightarrow$ ubah `db_password` menjadi `PasswordBaru2026!` $\rightarrow$ **Save**.
-2. Jalankan perintah berikut di **AWS CloudShell** untuk melihat pergeseran label versi:
-   ```bash
-   aws secretsmanager list-secret-version-ids --secret-id lks/demo/app-credentials --output table
-   ```
-3. Coba ambil versi lama (`AWSPREVIOUS`) dibanding versi aktif (`AWSCURRENT`):
-   ```bash
-   aws secretsmanager get-secret-value --secret-id lks/demo/app-credentials --version-stage AWSCURRENT --query SecretString
-   aws secretsmanager get-secret-value --secret-id lks/demo/app-credentials --version-stage AWSPREVIOUS --query SecretString
-   ```
+### Lab 2 — Edit Secret Value & Cek Sample Code
+1. Di bagian **Secret value**, klik **Edit** $\rightarrow$ ubah `db_password` menjadi `PasswordBaru2026!` $\rightarrow$ klik **Save**.
+2. Scroll ke bawah ke bagian **Sample code** $\rightarrow$ lihat tab **JavaScript v3** dan **Python3** (contoh kode siap pakai dari AWS untuk mengambil secret ini dari aplikasi).
 
-### Lab 3 — Eksperimen Recovery Window (Hapus & Restore Secret)
-1. Jadwalkan penghapusan dengan masa tenggang minimum 7 hari:
-   ```bash
-   aws secretsmanager delete-secret --secret-id lks/demo/app-credentials --recovery-window-in-days 7
-   ```
-2. Coba `get-secret-value` $\rightarrow$ akan ditolak karena secret sedang dalam status *scheduled for deletion*.
-3. Kembalikan lagi secret sebelum terhapus permanen:
-   ```bash
-   aws secretsmanager restore-secret --secret-id lks/demo/app-credentials
-   ```
-
-### Bonus — Jalankan Script Demo Otomatis
-```bash
-cd demo && bash cli-demo.sh lks/demo/app-credentials
-```
+### Lab 3 — Hapus & Batalkan Penghapusan (Recovery Window)
+1. Di halaman detail secret, klik **Actions $\rightarrow$ Delete secret**.
+2. Isi **Waiting period**: `7` days $\rightarrow$ klik **Schedule deletion** *(amati bahwa secret tidak langsung hilang agar aman jika salah hapus)*.
+3. Klik **Actions $\rightarrow$ Cancel deletion** untuk mengembalikan secret menjadi aktif lagi.
