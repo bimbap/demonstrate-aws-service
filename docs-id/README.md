@@ -21,11 +21,11 @@
 |---|---|
 | [`../README.md`](../README.md) | Dokumentasi lengkap bahasa Inggris (Standard vs FIFO, Visibility Timeout, Long vs Short Polling, DLQ). |
 | [`../demo/sample-message.json`](../demo/sample-message.json) | Contoh payload JSON pesanan untuk dikirim ke antrean SQS. |
-| [`../demo/cli-demo.sh`](../demo/cli-demo.sh) | Script CLI hands-on (membuat DLQ + Main Queue dengan `RedrivePolicy`, `send-message`, Long Polling `20s`, & `delete-message`). |
+| [`../demo/cli-demo.sh`](../demo/cli-demo.sh) | *(Opsional)* Script CLI hands-on bagi yang ingin mencoba lewat terminal/CloudShell. |
 
 ---
 
-## 🧪 Lab Praktek Bertahap (Full Console & CloudShell)
+## 🧪 Lab Praktek Simpel (100% AWS Console)
 
 ### Lab 1 — Buat DLQ & Main Queue (Long Polling + Visibility Timeout)
 1. Buka **Amazon SQS** (`us-east-1`) $\rightarrow$ **Create queue**.
@@ -52,8 +52,3 @@
 ### Lab 4 — Uji FIFO Queue (Urutan Ketat)
 1. Buat queue baru: Type **FIFO**, Name wajib berakhiran `.fifo` (misal `lks-payment.fifo`), aktifkan **Content-based deduplication**.
 2. Kirim 2 pesan dengan isi **sama persis** dan `MessageGroupId = group-1` dalam rentang < 5 menit $\rightarrow$ amati bahwa SQS FIFO otomatis membuang duplikatnya!
-
-### Bonus — Uji Otomatis via AWS CloudShell / CLI
-```bash
-cd demo && bash cli-demo.sh lks-demo-orders-queue
-```
