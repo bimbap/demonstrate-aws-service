@@ -29,7 +29,7 @@
 
 ---
 
-## 🧪 Lab Praktek Simpel (100% AWS Console)
+## 🧪 Lab Praktek Simpel
 
 ### Lab 1 — Simpan & Baca Secret JSON
 1. Buka **AWS Secrets Manager** (`us-east-1`) $\rightarrow$ klik **Store a new secret**.

@@ -58,7 +58,7 @@ Every time a secret value is updated (`put-secret-value` or rotated), Secrets Ma
 
 ---
 
-## 🚀 Simple Hands-On Labs (100% AWS Console)
+## 🚀 Hands-On Labs (AWS Console)
 
 ### Lab 1 — Store & Retrieve a JSON Secret
 1. Open **AWS Secrets Manager** (`us-east-1`) -> Click **Store a new secret**.
