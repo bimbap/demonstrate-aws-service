@@ -25,7 +25,7 @@
 
 ---
 
-## 🧪 Lab Praktek Simpel (100% AWS Console)
+## 🧪 Lab Praktek Simpel
 
 ### Lab 1 — Buat DLQ & Main Queue (Long Polling + Visibility Timeout)
 1. Buka **Amazon SQS** (`us-east-1`) $\rightarrow$ **Create queue**.

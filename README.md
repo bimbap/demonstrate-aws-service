@@ -63,7 +63,7 @@ A concise architectural guide and hands-on CLI lab for **Amazon Simple Queue Ser
 
 ---
 
-## 🚀 Simple Hands-On Labs (100% AWS Console)
+## 🚀 Hands-On Labs (AWS Console)
 
 ### Lab 1 — Create DLQ & Main Queue (Long Polling + Visibility Timeout)
 1. Open **Amazon SQS** (`us-east-1`) -> Click **Create queue**.
