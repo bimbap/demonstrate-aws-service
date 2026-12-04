@@ -54,20 +54,26 @@ A concise architectural guide and hands-on CLI lab for **AWS Systems Manager (SS
 
 ---
 
-## 🚀 Quick Hands-On Lab (AWS Console & CLI)
+## 🚀 Simple Hands-On Labs (100% AWS Console)
 
-### Method 1: AWS Console (2 Minutes)
-1. Open **AWS Systems Manager** -> In the left sidebar, click **Parameter Store**.
-2. Click **Create parameter**:
-   - Name: `/lks/demo/APP_ENV` | Tier: `Standard` | Type: `String` | Value: `production`.
-3. Create a second parameter:
-   - Name: `/lks/demo/DB_PASSWORD` | Tier: `Standard` | Type: `SecureString` | KMS key: `alias/aws/ssm` | Value: `SuperSecretLabPass2026!`.
-4. Open `/lks/demo/DB_PASSWORD` -> Toggle **Show** to inspect the decrypted value.
+### Lab 1 — Create 3 Parameter Types
+1. Open **AWS Systems Manager** -> In the left sidebar, click **Parameter Store** -> Click **Create parameter**.
+2. Create 3 hierarchical parameters under `/lks/prod/`:
+   - **Parameter 1 (`String`)**: Name `/lks/prod/APP_ENV`, Tier `Standard`, Type **`String`**, Value `production`.
+   - **Parameter 2 (`StringList`)**: Name `/lks/prod/ALLOWED_ORIGINS`, Tier `Standard`, Type **`StringList`**, Value `https://app.lks.local,https://admin.lks.local`.
+   - **Parameter 3 (`SecureString`)**: Name `/lks/prod/DB_PASSWORD`, Tier `Standard`, Type **`SecureString`**, KMS key `alias/aws/ssm`, Value `SuperSecretLabPass2026!`.
 
-### Method 2: AWS CloudShell / CLI
-```bash
-cd demo && bash cli-demo.sh /lks/demo
-```
+### Lab 2 — Compare `String` vs. `SecureString`
+1. Open `/lks/prod/APP_ENV` -> Value is immediately visible in plaintext.
+2. Open `/lks/prod/DB_PASSWORD` -> Value is masked/encrypted via KMS. Toggle **Show decrypted value** to reveal it.
+
+### Lab 3 — Test Versioning (Parameter History)
+1. Open `/lks/prod/APP_ENV` -> Click **Edit** -> Change Value to `staging` -> Click **Save changes**.
+2. Open the **History** tab -> Observe **Version 1** (`production`) and **Version 2** (`staging`) recorded automatically.
+
+### Lab 4 — Filter by Path Hierarchy
+1. Return to **My parameters**.
+2. Search by prefix `/lks/prod/` -> Observe all configuration entries for one environment grouped cleanly together.
 
 ---
 
