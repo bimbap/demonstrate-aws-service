@@ -25,7 +25,7 @@
 
 ---
 
-## 🧪 Lab Praktek Simpel (100% AWS Console)
+## 🧪 Lab Praktek Simpel
 
 ### Lab 1 — Buat 3 Tipe Parameter
 1. Buka **AWS Systems Manager** $\rightarrow$ di menu kiri pilih **Parameter Store** $\rightarrow$ klik **Create parameter**.

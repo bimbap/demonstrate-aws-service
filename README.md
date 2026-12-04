@@ -54,7 +54,7 @@ A concise architectural guide and hands-on CLI lab for **AWS Systems Manager (SS
 
 ---
 
-## 🚀 Simple Hands-On Labs (100% AWS Console)
+## 🚀 Hands-On Labs (AWS Console)
 
 ### Lab 1 — Create 3 Parameter Types
 1. Open **AWS Systems Manager** -> In the left sidebar, click **Parameter Store** -> Click **Create parameter**.
