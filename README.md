@@ -63,20 +63,30 @@ A concise architectural guide and hands-on CLI lab for **Amazon Simple Queue Ser
 
 ---
 
-## 🚀 Quick Hands-On Lab (AWS Console & CLI)
+## 🚀 Simple Hands-On Labs (100% AWS Console)
 
-### Method 1: AWS Console (2 Minutes)
+### Lab 1 — Create DLQ & Main Queue (Long Polling + Visibility Timeout)
 1. Open **Amazon SQS** (`us-east-1`) -> Click **Create queue**.
-2. First create a DLQ: Type **Standard**, Name `lks-demo-orders-queue-dlq` -> Click **Create queue**.
+2. Create the DLQ first: Type **Standard**, Name `lks-orders-dlq` -> Click **Create queue**.
 3. Create the Main Queue:
-   - Type: **Standard**, Name: `lks-demo-orders-queue`
-   - Receive message wait time: **`20` seconds** (Long Polling)
-   - Dead-letter queue: **Enabled** -> Select `lks-demo-orders-queue-dlq`, Maximum receives: **`3`**.
-4. Open `lks-demo-orders-queue` -> Click **Send and receive messages**:
-   - Paste [`demo/sample-message.json`](demo/sample-message.json) -> Click **Send message**.
-   - Click **Poll for messages** -> Inspect the message -> Delete it after processing.
+   - Type: **Standard**, Name: `lks-orders-queue`
+   - **Visibility timeout**: `15` seconds *(short timeout for Lab 2 experiment)*
+   - **Receive message wait time**: `20` seconds *(Long Polling)*
+   - **Dead-letter queue**: **Enabled** -> Select `lks-orders-dlq`, **Maximum receives**: `2`.
+   - Click **Create queue**.
 
-### Method 2: AWS CloudShell / CLI
-```bash
-cd demo && bash cli-demo.sh lks-demo-orders-queue
-```
+### Lab 2 — Visibility Timeout Experiment (In-Flight Message)
+1. Open `lks-orders-queue` -> Click **Send and receive messages**.
+2. Paste [`demo/sample-message.json`](demo/sample-message.json) into Message body -> Click **Send message**.
+3. Click **Poll for messages** -> Observe the message appears. **Do NOT delete it!**
+4. Notice **Messages in flight** becomes `1` (hidden from other consumers for 15 seconds).
+5. Wait > 15 seconds and click **Poll for messages** again -> The message reappears (Receive count = `2`) because it was never deleted.
+
+### Lab 3 — Dead-Letter Queue (DLQ) & Redrive Experiment
+1. After the message has been received `2` times (`maxReceiveCount = 2`) without deletion, wait 15 seconds -> **Messages available** in `lks-orders-queue` drops to `0`.
+2. Open `lks-orders-dlq` -> Click **Poll for messages** -> The message automatically moved to the DLQ!
+3. Click **Start DLQ redrive** -> Choose **Redrive to source queues** -> The message returns to `lks-orders-queue`, then delete it after verification.
+
+### Lab 4 — FIFO Queue Deduplication
+1. Create a new queue: Type **FIFO**, Name ending with `.fifo` (e.g., `lks-payment.fifo`), enable **Content-based deduplication**.
+2. Send two identical messages with `MessageGroupId = group-1` within 5 minutes -> Observe that SQS FIFO automatically drops the duplicate.
