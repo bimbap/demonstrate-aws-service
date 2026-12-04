@@ -61,8 +61,9 @@ cd app; Compress-Archive -Path package.json, Procfile, server.js, public -Destin
 
 ---
 
-## 🚀 Step 2: Deploy on AWS Elastic Beanstalk Console
+## 🚀 Step 2: Deploy, Inspect, Update & Rollback (AWS Console)
 
+### Lab 1 — Deploy `v1.0.0`
 1. Open **AWS Elastic Beanstalk** -> Click **Create environment**.
 2. **Environment Tier**: Choose **Web server environment**.
 3. **Platform**: **Node.js** (`Node.js 20` or `Node.js 22` on **64bit Amazon Linux 2023**).
@@ -70,7 +71,20 @@ cd app; Compress-Archive -Path package.json, Procfile, server.js, public -Destin
 5. **Service Access (AWS Academy Learner Lab)**:
    - Service role: **`LabRole`**
    - EC2 instance profile: **`LabInstanceProfile`**
-6. Click **Submit** and wait ~3–5 minutes until Health turns **OK (Green)**, then open the `*.us-east-1.elasticbeanstalk.com` URL.
+6. Click **Submit** and wait ~3–5 minutes until Health turns **OK (Green)**, then open the `*.us-east-1.elasticbeanstalk.com` URL and test **Add / Edit / Delete**.
+
+### Lab 2 — Inspect Auto-Provisioned Resources
+Open the following AWS Console views to observe what Elastic Beanstalk created automatically:
+1. **EC2 -> Instances** (running application server).
+2. **EC2 -> Auto Scaling Groups & Security Groups**.
+3. **S3** (`elasticbeanstalk-us-east-1-...` bucket storing your uploaded `.zip`).
+4. **Beanstalk -> Logs -> Request logs -> Last 100 lines** (Nginx & `nodejs.log`).
+
+### Lab 3 — Deploy `v1.1.0` & Test Rollback to `v1.0.0`
+1. Edit the `<h1>` heading in [`app/public/index.html`](app/public/index.html) to `Beanstalk Notes v1.1`.
+2. Re-zip `app/` into `eb-v1.1.0.zip`.
+3. Click **Upload and deploy** -> Upload `eb-v1.1.0.zip` (Version label: `v1.1.0`) -> Refresh browser to confirm the updated heading and reset in-memory data.
+4. Test **Rollback**: Open **Application versions** -> Select `v1.0.0` -> Click **Actions -> Deploy** to revert cleanly.
 
 ---
 
