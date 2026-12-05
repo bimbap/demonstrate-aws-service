@@ -46,6 +46,16 @@ function readJsonBody(req) {
 const server = http.createServer(async (req, res) => {
     const urlPath = (req.url || '/').split('?')[0];
 
+    if (req.method === 'GET' && urlPath === '/health') {
+        return sendJson(res, 200, {
+            status: 'ok',
+            uptimeSeconds: Math.round(process.uptime()),
+            itemCount: items.length,
+            memoryRssMb: Number((process.memoryUsage().rss / 1024 / 1024).toFixed(2)),
+            timestamp: new Date().toISOString()
+        });
+    }
+
     if (req.method === 'GET' && (urlPath === '/' || urlPath === '/index.html')) {
         fs.readFile(INDEX_HTML_PATH, 'utf8', (err, html) => {
             if (err) return sendJson(res, 500, { error: 'Failed to load index.html' });
@@ -111,6 +121,21 @@ const server = http.createServer(async (req, res) => {
     sendJson(res, 404, { error: 'Not Found' });
 });
 
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
+
 server.listen(PORT, '0.0.0.0', () => {
     console.log(`[eb-nodejs-crud] Running on port ${PORT}`);
 });
+
+function shutdown(signal) {
+    console.log(`[eb-nodejs-crud] Received ${signal}, draining connections...`);
+    server.close(() => {
+        console.log('[eb-nodejs-crud] Server closed cleanly');
+        process.exit(0);
+    });
+    setTimeout(() => process.exit(1), 10000).unref();
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

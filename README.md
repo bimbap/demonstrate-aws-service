@@ -21,9 +21,12 @@ A lightweight, zero-dependency **Node.js** CRUD application stored purely in mem
 
 | File | Description |
 |---|---|
-| [`app/server.js`](app/server.js) | Native Node.js HTTP server (`PORT=8080`) with in-memory CRUD REST API (`/api/items`). |
+| [`app/server.js`](app/server.js) | Native Node.js HTTP server (`PORT=8080`) with `/health`, `SIGTERM` graceful shutdown, and in-memory CRUD REST API (`/api/items`). |
 | [`app/package.json`](app/package.json) | Minimal Node.js manifest defining `npm start`. |
 | [`app/Procfile`](app/Procfile) | Explicit Elastic Beanstalk process entry point (`web: node server.js`). |
+| [`app/.ebextensions/01-beanstalk-options.config`](app/.ebextensions/01-beanstalk-options.config) | Universal EB config-as-code (Nginx proxy, `/health` health check URL, `NODE_ENV=production`) safe for Single Instance & Load Balanced environments. |
+| [`app/.platform/nginx/conf.d/hardening.conf`](app/.platform/nginx/conf.d/hardening.conf) | Amazon Linux 2023 Nginx `http`-block hardening (`server_tokens off`, body limit & timeouts). |
+| [`app/.ebignore`](app/.ebignore) | Excludes `.git`, `node_modules`, `.env`, and `.zip` files when using EB CLI. |
 | [`app/public/index.html`](app/public/index.html) | Clean browser UI for creating, editing, toggling, deleting, and resetting items. |
 
 ---
@@ -33,6 +36,7 @@ A lightweight, zero-dependency **Node.js** CRUD application stored purely in mem
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/` | Serves the interactive CRUD web UI |
+| `GET` | `/health` | Lightweight health probe (`status`, `uptimeSeconds`, `memoryRssMb`) used by EB/ALB |
 | `GET` | `/api/items` | Lists all items currently in server memory |
 | `POST` | `/api/items` | Creates a new item (`{"title": "...", "note": "..."}`) |
 | `PUT` | `/api/items/:id` | Updates title, note, or done status |
@@ -51,12 +55,12 @@ A lightweight, zero-dependency **Node.js** CRUD application stored purely in mem
 
 ### Linux / macOS / CloudShell:
 ```bash
-cd app && zip -r ../eb-nodejs-demo.zip package.json Procfile server.js public/
+cd app && zip -r ../eb-nodejs-demo.zip package.json Procfile server.js public/ .ebextensions/ .platform/
 ```
 
 ### Windows PowerShell:
 ```powershell
-cd app; Compress-Archive -Path package.json, Procfile, server.js, public -DestinationPath ../eb-nodejs-demo.zip -Force
+cd app; Compress-Archive -Path package.json, Procfile, server.js, public, .ebextensions, .platform -DestinationPath ../eb-nodejs-demo.zip -Force
 ```
 
 ---
@@ -66,12 +70,12 @@ cd app; Compress-Archive -Path package.json, Procfile, server.js, public -Destin
 ### Lab 1 — Deploy `v1.0.0`
 1. Open **AWS Elastic Beanstalk** -> Click **Create environment**.
 2. **Environment Tier**: Choose **Web server environment**.
-3. **Platform**: **Node.js** (`Node.js 20` or `Node.js 22` on **64bit Amazon Linux 2023**).
+3. **Platform**: **Node.js** (`Node.js 20+` — e.g., 20, 22, 24, or 26 on **64bit Amazon Linux 2023**).
 4. **Application code**: Choose **Upload your code** -> Select `eb-nodejs-demo.zip` -> Version label: `v1.0.0`.
 5. **Service Access (AWS Academy Learner Lab)**:
    - Service role: **`LabRole`**
    - EC2 instance profile: **`LabInstanceProfile`**
-6. Click **Submit** and wait ~3–5 minutes until Health turns **OK (Green)**, then open the `*.us-east-1.elasticbeanstalk.com` URL and test **Add / Edit / Delete**.
+6. Click **Submit** and wait ~3–5 minutes until Health turns **OK (Green)**, then open the `*.us-east-1.elasticbeanstalk.com` URL (and check `/health`) to test **Add / Edit / Delete**.
 
 ### Lab 2 — Inspect Auto-Provisioned Resources
 Open the following AWS Console views to observe what Elastic Beanstalk created automatically:
